@@ -162,83 +162,14 @@
             box-shadow: none;
         }
 
-        .roadmap-mobile-folders {
-            display: none;
-        }
-
-        @media (max-width: 600px) {
-            .sensory-map-stage {
-                overflow-x: auto !important;
-                overflow-y: visible !important;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            #sensoryCharacter {
-                min-width: 500px;
-                margin: 0 auto;
-            }
-
-            .roadmap-mobile-folders {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 10px;
-                width: min(100%, 360px);
-                margin: 14px auto 0;
-                padding: 0 2px 6px;
-            }
-
-            .roadmap-mobile-folder {
-                border: 1px solid rgba(94, 134, 214, 0.24);
-                border-radius: 16px;
-                padding: 12px;
-                background: rgba(255, 255, 255, 0.78);
-                box-shadow: 0 10px 24px rgba(94, 134, 214, 0.12);
-                font-family: 'Open Sans', sans-serif;
-            }
-
-            .roadmap-mobile-folder h3 {
-                margin: 0 0 8px;
-                color: #333;
-                font-family: 'Montserrat', sans-serif;
-                font-size: 1rem;
-            }
-
-            .roadmap-mobile-folder a {
-                display: block;
-                margin-top: 6px;
-                color: #555;
-                font-size: 0.86rem;
-                line-height: 1.35;
-                text-decoration: none;
-            }
-
-            .roadmap-mobile-folder a:hover,
-            .roadmap-mobile-folder a:focus {
-                color: #5e86d6;
-                text-decoration: underline;
-            }
-        }
     </style>
+    <link rel="stylesheet" href="assets/companion.css">
+    <script defer src="assets/pip-walker.js" data-height="108" data-z-index="20"></script>
+    <script defer src="assets/research-cabinet.js"></script>
+    <script defer src="assets/companion.js"></script>
 </head>
 
 <body>
-
-    <div id="menuToggle">
-        <input type="checkbox" />
-        <span></span>
-        <span></span>
-        <span></span>
-
-        <ul id="menu">
-            <li><a href="#self-intro">Home</a></li>
-            <li><a href="#news">News</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#teaching">Teaching</a></li>
-            <li><a href="https://yinqi-h.gitbook.io/ml-models/models">Notebook</a></li>
-            <li><a href="https://www.behance.net/yinqihuang">Portfolio</a></li>
-        </ul>
-    </div>
-
     <ul id="navbar">
         <li style="color:#333;"><a href="#self-intro">Yinqi Huang</a></li>
         <li style="float:right"><a class="active" href="https://www.behance.net/yinqihuang">Portfolio</a></li>
@@ -247,6 +178,25 @@
         <li style="float:right"><a class="active" href="#publications">Publications</a></li>
         <li style="float:right"><a class="active" href="#news">News</a></li>
     </ul>
+
+ <button aria-label="Open navigation" id="open-menu" class="tool" aria-controls="sidebar" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+ </button>
+<dialog id="sidebar" aria-labelledby="nav-title">
+ <div class="nav-head">
+  <span id="nav-title">Navigation</span>
+  <button class="tool" id="close-menu" aria-label="Close navigation" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+ </div>
+ <nav aria-label="Main navigation">
+<a href="#self-intro">Home</a>
+<a href="#news">News</a>
+<a href="#publications">Publications</a>
+<a href="#teaching">Teaching</a>
+<a href="https://yinqi-h.gitbook.io/ml-models/models">Notebook</a>
+<a href="https://www.behance.net/yinqihuang">Portfolio</a>
+ </nav>
+ <button id="pip-pause" aria-pressed="false">Pause motion</button>
+</dialog>
 
     <div class="page-shell">
 
@@ -269,12 +219,18 @@
                 </div>
             </div>
 
-            <section class="paper-chatbox" aria-labelledby="paper-chat-title">
+
+        </aside>
+        <div id="pip-float">
+            <button id="pip-hit" data-pip-anchor aria-label="Ask Pip about research papers" aria-controls="pip-chat" aria-expanded="false"></button>
+            <button id="pip-thought" hidden aria-controls="pip-chat" aria-expanded="false">Ask me about Yinqi's papers.</button>
+        </div>
+            <section hidden id="pip-chat" class="paper-chatbox" role="dialog" aria-labelledby="paper-chat-title">
                 <div class="paper-chatbox-header">
                     <div>
                         <h2 id="paper-chat-title">Paper assistant</h2>
                     </div>
-                    <span class="paper-chatbox-dot" aria-hidden="true"></span>
+                    <button type="button" id="pip-close" aria-label="Close chat">&times;</button>
                 </div>
                 <div class="paper-chat-status" id="paperChatStatus">Questions are sent to Gemini.</div>
                 <div class="paper-chat-messages" id="paperChatMessages" aria-live="polite">
@@ -294,7 +250,6 @@
                 </form>
                 <p class="paper-chat-note">Questions may require a free Puter sign-in. Do not submit confidential information.</p>
             </section>
-        </aside>
 
         <main class="content-column">
 
@@ -313,7 +268,7 @@
                     </p>
 
                     <p style="text-align:left; padding-bottom:1rem;">
-                        My work has been recognized by the Link Fellowship Honorable Mention, the Society for Neuroscience Trainee Professional Development Award, and the University of Arizona Outstanding Research Award in Cognitive Science. My research has been supported by the Psychology Interlab Grant at Georgia Tech, University of Arizona Research and Project (ReaP) Grant, the SensorLab Seed Grant, and the OpenAI Researcher Access Program.
+                        My work has been recognized by the Best System Paper Award at the <a href="https://utkauraslab.github.io/surgtwin-workshop.github.io/?utm_source=chatgpt.com" target="_blank" rel="noopener">SurgTwin Workshop</a> at IROS, the Link Fellowship Honorable Mention, the Society for Neuroscience Trainee Professional Development Award, and the University of Arizona Outstanding Research Award in Cognitive Science. My research has been supported by the Psychology Interlab Grant at Georgia Tech, the University of Arizona Research and Project (ReaP) Grant, the SensorLab Seed Grant, and the OpenAI Researcher Access Program.
                     </p>
                 </div>
             </div>
@@ -468,7 +423,7 @@
                 <div class="section-title">Research Roadmap</div>
                 <p class="sensory-map-intro">Closed-loop control across sensory modalities.</p>
                 <div class="sensory-map-stage" aria-label="Interactive research map with animated character">
-                    <svg id="sensoryCharacter" xmlns="http://www.w3.org/2000/svg" viewBox="320 775 245 205" role="img">
+                    <svg id="sensoryCharacter" xmlns="http://www.w3.org/2000/svg" viewBox="300 780 135 205" role="img" aria-label="Waving character with sensory connections">
       <!-- <title>Avatar holding a book and waving</title> -->
 
       <!-- Extracted middle character from the Illustrator/PDF-compatible AI file -->
@@ -510,52 +465,21 @@
 
       <path id="frontWhiteCloth" transform="translate(743 0) scale(-1 1)" fill-rule="nonzero" fill="rgb(93.333435%, 92.549133%, 85.098267%)" fill-opacity="1" d="M 400.855469 875.933594 L 390.46875 881.101562 L 382.589844 870.757812 L 382.363281 870.929688 L 382.363281 867.054688 C 382.363281 865.386719 381.007812 864.03125 379.339844 864.03125 L 362.386719 864.03125 C 360.71875 864.03125 359.363281 865.386719 359.363281 867.054688 L 359.363281 874.035156 L 348.996094 908.472656 L 360.488281 911.933594 L 363.769531 901.03125 L 379.339844 901.03125 C 381.007812 901.03125 382.363281 899.675781 382.363281 898.007812 L 382.363281 890.265625 L 384.820312 893.488281 C 385.457031 894.328125 386.492188 894.679688 387.464844 894.503906 C 388.21875 894.585938 389.003906 894.46875 389.734375 894.105469 L 405.898438 886.0625 Z M 400.855469 875.933594 "/>
 
-      <g id="projectCallouts" aria-label="Project callouts">
-        <g class="project" tabindex="0">
-          <path class="project-line" d="M 374 950 C 404 930 435 928 449 934"/>
-          <foreignObject x="434" y="860" width="310" height="140" class="project-card-wrap"><div xmlns="http://www.w3.org/1999/xhtml" class="project-stack project-stack-leg"><div class="folder-sheet folder-sheet-one"></div><div class="folder-sheet folder-sheet-two"></div><a class="paper-card paper-card-one" href="https://www.sciencedirect.com/science/article/pii/S0028393225002866" target="_blank" rel="noopener">Future project</a><a class="paper-card paper-card-two" href="https://doi.org/10.1016/j.neuropsychologia.2025.109351" target="_blank" rel="noopener">Straight-line distance estimation. Neuropsychologia (2025)</a><a class="paper-card paper-card-three" href="https://www.biorxiv.org/content/10.64898/2026.06.02.729319v1" target="_blank" rel="noopener">Angular distance estimation. Under review</a><div class="project-folder"><div class="project-folder-tab"></div><div class="project-folder-label">🦶 Legs</div></div></div></foreignObject>
-        </g>
-        <g class="project" tabindex="0">
-          <path class="project-line" d="M 392 833 C 404 816 421 802 429 802"/>
-          <foreignObject x="414" y="728" width="310" height="140" class="project-card-wrap"><div xmlns="http://www.w3.org/1999/xhtml" class="project-stack project-stack-vision"><div class="folder-sheet folder-sheet-one"></div><div class="folder-sheet folder-sheet-two"></div><a class="paper-card paper-card-one" href="#paper-vision-1">Future project</a><a class="paper-card paper-card-two" href="https://www.biorxiv.org/content/10.64898/2026.06.02.729319v1" target="_blank" rel="noopener">Closed-loop control based on visual feedback. Under review</a><a class="paper-card paper-card-three" href="https://doi.org/10.1016/j.neuropsychologia.2025.109351" target="_blank" rel="noopener">Landmark induced prediction error. Neuropsychologia (2025)</a><div class="project-folder"><div class="project-folder-tab"></div><div class="project-folder-label">👁 Eyes</div></div></div></foreignObject>
-        </g>
-        <g class="project" tabindex="0">
-          <path class="project-line" d="M 395 920 C 404 904 421 890 429 890"/>
-          <foreignObject x="414" y="816" width="310" height="140" class="project-card-wrap"><div xmlns="http://www.w3.org/1999/xhtml" class="project-stack project-stack-hand"><div class="folder-sheet folder-sheet-one"></div><div class="folder-sheet folder-sheet-two"></div><a class="paper-card paper-card-one" href="#paper-hand-1">Future project</a><a class="paper-card paper-card-two" href="papers/2026_Human_Teleoperation.pdf" target="_blank" rel="noopener">Teleoperation PDF</a><a class="paper-card paper-card-three" href="https://www.nature.com/articles/s41539-026-00442-6" target="_blank" rel="noopener">Teleoperation of surgical robots. npj Science of Learning (2026)</a><div class="project-folder"><div class="project-folder-tab"></div><div class="project-folder-label">✋ Hands</div></div></div></foreignObject>
-        </g>
-        <g class="project" tabindex="0">
-          <path class="project-line" d="M 401 839 C 418 846 439 842 449 846"/>
-          <foreignObject x="434" y="772" width="310" height="140" class="project-card-wrap"><div xmlns="http://www.w3.org/1999/xhtml" class="project-stack project-stack-auditory"><div class="folder-sheet folder-sheet-one"></div><div class="folder-sheet folder-sheet-two"></div><a class="paper-card paper-card-one" href="#paper-auditory-1">Future project</a><a class="paper-card paper-card-two" href="#paper-auditory-2">Future project</a><a class="paper-card paper-card-three" href="#paper-auditory-3">Future project</a><div class="project-folder"><div class="project-folder-tab"></div><div class="project-folder-label">👂 Ears</div></div></div></foreignObject>
-        </g>
-      </g>
       <rect id="faceHit" x="344" y="810" width="58" height="55" rx="24" fill="transparent" pointer-events="all"/>
     </svg>
-                    <div class="roadmap-mobile-folders" aria-label="Research Roadmap folders for mobile">
-                        <article class="roadmap-mobile-folder">
-                            <h3>👁 Eyes</h3>
-                            <a href="#paper-vision-1">Future project</a>
-                            <a href="https://www.biorxiv.org/content/10.64898/2026.06.02.729319v1" target="_blank" rel="noopener">Closed-loop control based on visual feedback. Under review</a>
-                            <a href="https://doi.org/10.1016/j.neuropsychologia.2025.109351" target="_blank" rel="noopener">Landmark induced prediction error. Neuropsychologia (2025)</a>
-                        </article>
-                        <article class="roadmap-mobile-folder">
-                            <h3>🦶 Legs</h3>
-                            <a href="https://www.sciencedirect.com/science/article/pii/S0028393225002866" target="_blank" rel="noopener">Future project</a>
-                            <a href="https://doi.org/10.1016/j.neuropsychologia.2025.109351" target="_blank" rel="noopener">Straight-line distance estimation. Neuropsychologia (2025)</a>
-                            <a href="https://www.biorxiv.org/content/10.64898/2026.06.02.729319v1" target="_blank" rel="noopener">Angular distance estimation. Under review</a>
-                        </article>
-                        <article class="roadmap-mobile-folder">
-                            <h3>✋ Hands</h3>
-                            <a href="#paper-hand-1">Future project</a>
-                            <a href="papers/2026_Human_Teleoperation.pdf" target="_blank" rel="noopener">Teleoperation PDF</a>
-                            <a href="https://www.nature.com/articles/s41539-026-00442-6" target="_blank" rel="noopener">Teleoperation of surgical robots. npj Science of Learning (2026)</a>
-                        </article>
-                        <article class="roadmap-mobile-folder">
-                            <h3>👂 Ears</h3>
-                            <a href="#paper-auditory-1">Future project</a>
-                            <a href="#paper-auditory-2">Future project</a>
-                            <a href="#paper-auditory-3">Future project</a>
-                        </article>
-                    </div>
+<svg id="wires" aria-hidden="true"><path/><path/><path/><path/></svg>
+  <div class="cabinet" id="cabinet" data-pip-ignore role="group" aria-label="File drawer. Hover to preview a project. Click to pin it. Use arrow keys to move between tabs.">
+   <div id="files"></div>
+   <div id="lip">
+    <svg aria-hidden="true" preserveAspectRatio="none"><path class="rim"/><path class="front"/></svg>
+    <button id="handle" aria-expanded="true" aria-controls="files" title="Close drawer">
+     <svg viewBox="0 0 144 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 1H139Q144 1 142 6L136 23Q135 27 130 27H14Q9 27 8 23L2 6Q0 1 5 1Z"/></svg>
+     <span>Research papers</span>
+    </button>
+   </div>
+  </div>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<dialog id="figure-view" aria-label="Enlarged research figure"><button autofocus aria-label="Close figure">×</button><img alt=""><p><a target="_blank" rel="noopener">Original paper</a></p></dialog>
                 </div>
                 <script>
                 (function () {
@@ -661,42 +585,6 @@
                         faceHit.addEventListener('mouseleave', () => { mouthTarget = 0; });
                     }
 
-                    /* 4) Explicit folder toggle; paper links remain normal anchors */
-                    const projects = Array.from(document.querySelectorAll('#projectCallouts .project'));
-
-                    function closeProject(project) {
-                        project.classList.remove('is-open');
-                        const folder = project.querySelector('.project-folder');
-                        if (folder) folder.setAttribute('aria-expanded', 'false');
-                    }
-
-                    projects.forEach((project) => {
-                        const folder = project.querySelector('.project-folder');
-                        if (!folder) return;
-
-                        folder.setAttribute('role', 'button');
-                        folder.setAttribute('tabindex', '0');
-                        folder.setAttribute('aria-expanded', 'false');
-
-                        const toggleProject = (event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
-
-                            const shouldOpen = !project.classList.contains('is-open');
-                            projects.forEach(closeProject);
-
-                            if (shouldOpen) {
-                                project.classList.add('is-open');
-                                folder.setAttribute('aria-expanded', 'true');
-                                project.parentNode.appendChild(project);
-                            }
-                        };
-
-                        folder.addEventListener('click', toggleProject);
-                        folder.addEventListener('keydown', (event) => {
-                            if (event.key === 'Enter' || event.key === ' ') toggleProject(event);
-                        });
-                    });
                 })();
                 </script>
             </section>
@@ -1145,16 +1033,7 @@
             $(window).resize(setEqualHeight);
         });
 
-        var prevScrollpos = window.pageYOffset;
-        window.onscroll = function() {
-            var currentScrollPos = window.pageYOffset;
-            if (prevScrollpos > currentScrollPos) {
-                document.getElementById("navbar").style.top = "0";
-            } else {
-                document.getElementById("navbar").style.top = "-150px";
-            }
-            prevScrollpos = currentScrollPos;
-        }
+
     </script>
 
     <script>
@@ -1581,9 +1460,9 @@
             'google/gemini-2.5-flash'
         ];
 
-        if (!/^https?:$/.test(window.location.protocol)) {
-            status.textContent = 'Serve this page through localhost or GitHub Pages to use Gemini.';
-        }
+        // if (!/^https?:$/.test(window.location.protocol)) {
+        //     status.textContent = 'Serve this page through localhost or GitHub Pages to use Gemini.';
+        // }
 
         function escapeHtml(text) {
             return text

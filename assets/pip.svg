@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="pip-character" viewBox="-160 -175 320 381" role="img" aria-labelledby="pip-title pip-desc">
+  <title id="pip-title">Pip</title>
+  <desc id="pip-desc">A front-facing orange capsule robot with two dot eyes and a friendly wave.</desc>
+  <ellipse id="pip-ground" cy="174" rx="91" ry="22" fill="#e8e6e4" opacity=".84"/>
+  <g id="pip-robot">
+    <g id="pip-legs" fill="#f09e3e">
+      <rect id="pip-left-leg" x="-54" y="62" width="34" height="112" rx="17"/>
+      <rect id="pip-right-leg" x="20" y="62" width="34" height="112" rx="17"/>
+    </g>
+    <g id="pip-arms" fill="none" stroke="#ef803c" stroke-width="33" stroke-linecap="round">
+      <path id="pip-left-arm" d="M-55-36Q-99-5-100 53"/>
+      <path id="pip-right-arm" d="M55-36Q121-21 127-94"/>
+    </g>
+    <g id="pip-body">
+      <rect id="pip-shell" x="-73" y="-162" width="146" height="264" rx="73" fill="#f09e3e"/>
+      <g id="pip-face" fill="#393836" transform="translate(0 -100)">
+        <circle id="pip-left-eye" cx="-12.5" r="5.1"/>
+        <circle id="pip-right-eye" cx="12.5" r="5.1"/>
+        <rect id="pip-mouth" x="-7.4" y="17" width="14.8" height="4.8" rx="2.4"/>
+      </g>
+    </g>
+  </g>
+  <path id="pip-heart" fill="#f57483" opacity="0" d="M0 9C-2 7.5-10 2-10-3.8C-10-9.4-3.8-11.2 0-6.4C3.8-11.2 10-9.4 10-3.8C10 2 2 7.5 0 9Z"/>
+</svg>
